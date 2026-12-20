@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22)
+project(yrzx CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_executable(yrzxkt main.cpp)
+target_include_directories(yrzxkt PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(yrzxkt ${CMAKE_CURRENT_SOURCE_DIR}/libparadise_api.a log)
