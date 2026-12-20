@@ -1,0 +1,25 @@
+name: Build so
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          NDK=${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}
+          cmake -B build \
+            -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-30
+          cmake --build build -j4
+          ls -l build/yrzxkt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yrzxkt
+          path: build/yrzxkt
